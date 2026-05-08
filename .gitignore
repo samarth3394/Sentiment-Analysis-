@@ -1,0 +1,7 @@
+.venv/
+venv_antigravity/
+__pycache__/
+*.pyc
+uploads/
+outputs/
+*.docx

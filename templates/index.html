@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SentiViz — Sentiment Analysis Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="bg-decor"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+<div class="loading" id="loading"><div class="ld-inner"><div class="spinner"></div><p id="loadingText">Analyzing…</p></div></div>
+<div class="toast-container" id="toastContainer"></div>
+
+<nav class="navbar">
+  <div class="logo"><span>📊</span> SentiViz</div>
+  <div class="nav-tabs" id="navTabs">
+    <button class="active" data-tab="upload">📤 Upload</button>
+    <button data-tab="dashboard" id="tabBtnDash">📊 Dashboard</button>
+    <button data-tab="explorer" id="tabBtnExp">🔍 Explorer</button>
+    <button data-tab="analyzer">✍️ Analyzer</button>
+  </div>
+</nav>
+
+<main class="main">
+<!-- UPLOAD TAB -->
+<div class="tab-content active" data-panel="upload">
+  <h1 class="section-title">Upload Your Dataset</h1>
+  <div class="card anim-card">
+    <div class="upload-zone" id="dropZone">
+      <div class="uz-icon">
+        <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M20 16v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2"/></svg>
+      </div>
+      <h3>Drag & drop your file here</h3>
+      <p>or click the button below to browse</p>
+      <button class="btn btn-primary uz-btn" onclick="document.getElementById('fileInput').click()">Browse Files</button>
+      <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" style="display:none">
+      <div class="formats"><span>CSV</span><span>XLSX</span><span>XLS</span></div>
+    </div>
+    <div class="or-divider">── or ──</div>
+    <button class="btn-sample" onclick="loadSample()">📂 Load Sample Dataset (customer_reviews.csv)</button>
+    <div class="file-info" id="fileInfo">
+      <span class="fi-icon">📄</span>
+      <div class="fi-details"><div class="fi-name" id="fiName"></div><div class="fi-meta" id="fiMeta"></div></div>
+    </div>
+    <div class="preview-wrap" id="previewWrap">
+      <h3>Data Preview</h3>
+      <div class="table-scroll"><table id="previewTable"><thead></thead><tbody></tbody></table></div>
+    </div>
+    <div class="analyze-bar" id="analyzeBar" style="display:none">
+      <div class="col-sel-wrap">
+        <label for="textColSelect">Select the text column:</label>
+        <select id="textColSelect"></select>
+      </div>
+      <button class="btn btn-primary" onclick="runAnalysis()">🚀 Run Sentiment Analysis</button>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD TAB -->
+<div class="tab-content" data-panel="dashboard">
+  <div class="dash-header">
+    <h1 class="section-title">Analysis Dashboard</h1>
+    <button class="btn btn-outline" onclick="exportCSV()">📥 Export CSV</button>
+  </div>
+  <div class="metrics-row" id="metricsRow"></div>
+  <div class="charts-grid">
+    <div class="card anim-card chart-card"><h2>Sentiment Distribution</h2><canvas id="chartPie"></canvas></div>
+    <div class="card anim-card chart-card"><h2>Review Count</h2><canvas id="chartBar"></canvas></div>
+    <div class="card anim-card chart-card"><h2>Polarity Distribution</h2><canvas id="chartHist"></canvas></div>
+    <div class="card anim-card chart-card" id="catCard" style="display:none"><h2 id="catTitle">By Category</h2><canvas id="chartCat"></canvas></div>
+    <div class="card anim-card chart-card" id="rateCard" style="display:none"><h2>Ratings</h2><canvas id="chartRate"></canvas></div>
+    <div class="card anim-card chart-card"><h2>Subjectivity vs Polarity</h2><canvas id="chartScatter"></canvas></div>
+  </div>
+  <div class="kw-grid">
+    <div class="card anim-card"><h2>🟢 Top Positive Keywords</h2><div id="kwPos"></div></div>
+    <div class="card anim-card"><h2>🔴 Top Negative Keywords</h2><div id="kwNeg"></div></div>
+  </div>
+</div>
+
+<!-- EXPLORER TAB -->
+<div class="tab-content" data-panel="explorer">
+  <h1 class="section-title">Data Explorer</h1>
+  <div class="card anim-card">
+    <div class="explorer-bar">
+      <div class="search-box"><span class="s-icon">🔍</span><input type="text" id="searchInput" placeholder="Search across all columns…" oninput="debounceSearch()"></div>
+      <div class="filter-pills">
+        <button class="fp active" data-s="all" onclick="setFilter('all',this)">All</button>
+        <button class="fp fp-pos" data-s="Positive" onclick="setFilter('Positive',this)">😊 Positive</button>
+        <button class="fp fp-neg" data-s="Negative" onclick="setFilter('Negative',this)">😞 Negative</button>
+        <button class="fp fp-neu" data-s="Neutral" onclick="setFilter('Neutral',this)">😐 Neutral</button>
+      </div>
+      <span class="result-count" id="resultCount"></span>
+    </div>
+    <div class="table-scroll"><table id="dataTable"><thead id="dtHead"></thead><tbody id="dtBody"></tbody></table></div>
+    <div class="pagination" id="pag">
+      <button onclick="changePage(-1)" id="btnPrev">← Prev</button>
+      <span class="page-info" id="pageInfo">Page 1 / 1</span>
+      <button onclick="changePage(1)" id="btnNext">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ANALYZER TAB -->
+<div class="tab-content" data-panel="analyzer">
+  <h1 class="section-title">Real-Time Text Analyzer</h1>
+  <div class="analyzer-wrap">
+    <div class="card anim-card">
+      <h2>Enter Text</h2>
+      <textarea id="customText" placeholder="Type or paste any text to analyze its sentiment…" rows="8"></textarea>
+      <button class="btn btn-primary mt-1" onclick="analyzeCustomText()">🔍 Analyze Sentiment</button>
+    </div>
+    <div class="card anim-card" id="textResCard">
+      <h2>Result</h2>
+      <div id="textEmpty" class="empty-state"><div class="empty-icon">✍️</div><p>Enter text and click Analyze</p></div>
+      <div id="textRes" class="hidden">
+        <div class="gauge-wrap">
+          <div class="gauge"><div class="g-bg"></div><div class="g-mask"></div><div class="g-needle" id="gNeedle"></div><div class="g-dot"></div></div>
+          <div class="gauge-label" id="gLabel"></div><div class="gauge-sub" id="gSub"></div>
+        </div>
+        <div class="res-stats">
+          <div class="rs"><span class="rs-l">Polarity</span><span class="rs-v" id="rsP"></span></div>
+          <div class="rs"><span class="rs-l">Subjectivity</span><span class="rs-v" id="rsS"></span></div>
+          <div class="rs"><span class="rs-l">Words</span><span class="rs-v" id="rsW"></span></div>
+          <div class="rs"><span class="rs-l">Characters</span><span class="rs-v" id="rsC"></span></div>
+        </div>
+        <h3 class="mt-1">Keywords</h3><div id="textKw" class="mt-1"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer><p>SentiViz &middot; Powered by TextBlob NLP &middot; 2026</p></footer>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+review_id,product,review_text,rating
+1,Laptop,"This laptop is absolutely amazing! Fast, sleek, and the battery life is outstanding. Best purchase I've made.",5
+2,Laptop,"Terrible product. It overheats constantly and the keyboard stopped working after a week. Very disappointed.",1
+3,Laptop,"It's okay. Nothing special but gets the job done. Average performance for the price.",3
+4,Headphones,"Outstanding sound quality! The noise cancellation is top-notch. Highly recommend these headphones to everyone.",5
+5,Headphones,"Broke after just two months. Very poor build quality. Waste of money. Do not buy.",1
+6,Headphones,"Decent headphones. Comfortable to wear but the bass could be better. Not bad overall.",3
+7,Smartphone,"Incredible phone! Camera quality is superb and the display is stunning. Love it so much!",5
+8,Smartphone,"Battery drains too fast and the phone lags. Customer support was unhelpful and rude.",2
+9,Smartphone,"Standard smartphone experience. Nothing revolutionary but works as expected for daily tasks.",3
+10,Smartwatch,"Love this smartwatch! Tracks my fitness perfectly and looks great. Very satisfied with the purchase.",5
+11,Smartwatch,"Screen cracked easily and the strap broke. Extremely fragile. Very unhappy with this product.",1
+12,Smartwatch,"Good functionality but the interface is a bit confusing at first. Gets better once you learn it.",4
+13,Tablet,"Perfect for reading and streaming. Lightweight and fast. Excellent build quality and display.",5
+14,Tablet,"Horrible experience. App crashes frequently and the charging port is loose. Returning this immediately.",1
+15,Tablet,"It serves its purpose. Not the best on the market but acceptable for basic tasks.",3
+16,Camera,"Professional quality photos! This camera exceeded all my expectations. Truly a masterpiece of engineering.",5
+17,Camera,"Autofocus is terrible and the image stabilization doesn't work properly. Very frustrating to use.",2
+18,Camera,"Good camera for beginners. Easy to use and produces decent photos. Worth the price.",4
+19,Speaker,"Incredible bass and crystal clear highs. Best speaker I have ever owned. Absolutely love it!",5
+20,Speaker,"Bluetooth connectivity drops constantly. Very annoying and the sound quality is mediocre at best.",2
+21,Speaker,"Nice compact speaker. Good sound for its size. Would recommend for casual listening.",4
+22,Monitor,"Stunning display with vibrant colors. Perfect for design work. Absolutely no complaints whatsoever.",5
+23,Monitor,"Dead pixels after one month. Very poor quality control. Extremely disappointed and frustrated.",1
+24,Monitor,"Solid monitor. Color accuracy is good and the stand is adjustable. Happy with my purchase.",4
+25,Keyboard,"Mechanical keyboard feels amazing. Tactile feedback is satisfying and typing experience is superb.",5
+26,Keyboard,"Keys are stiff and uncomfortable. Wrist pain after short use. Not ergonomic at all.",2
+27,Keyboard,"Functional keyboard. Nothing fancy but works reliably. Good value for the price.",3
+28,Mouse,"Smooth tracking and comfortable grip. Perfect for long gaming sessions. Highly recommend!",5
+29,Mouse,"Double-clicking issue appeared quickly. Poor durability. Expected much better quality.",2
+30,Mouse,"Decent mouse. Comfortable enough and the scroll wheel works well. Average overall.",3
